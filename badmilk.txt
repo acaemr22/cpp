@@ -1,0 +1,70 @@
+/*
+ID: acaemr23
+TASK: badmilk
+LANG: C++                 
+*/
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+typedef long long ll;
+
+
+int main()
+{
+    ofstream fout ("badmilk.out");
+    ifstream fin ("badmilk.in");
+    int n, m, d, s;
+    fin >> n >> m >> d >> s;
+    int arr2[s][2];
+    int arr1[d][3];
+    vector<int> pd;
+    for (int i = 0; i < d; i++)
+    {
+        fin >> arr1[i][0] >> arr1[i][1] >> arr1[i][2];
+    }
+    for (int i = 0; i < s; i++)
+    {
+        fin >> arr2[i][0] >> arr2[i][1];
+        pd.push_back(arr2[i][0]);
+    }
+    vector<int> mist;
+    for (int i = 0; i < s; i++)
+    {
+        int t = arr2[i][1];
+        int p = arr2[i][0];
+        for (int j = 0; j < d && arr1[j][0] == p && mist.empty(); j++)
+        {
+            if (t >= arr1[j][2]) mist.push_back(arr1[j][1]);
+        }
+        if (!mist.empty())
+        {
+            vector<int> inter;
+            for (int j = 0; j < d && arr1[j][0] == p; j++)
+            {
+                if (t >= arr1[j][2]) inter.push_back(arr1[j][1]);
+            }
+            set_intersection(mist.begin(), mist.end(), inter.begin(), inter.end(), inserter(mist, mist.begin()));
+        }
+    }
+    for (int i = 0; i < d && find(pd.begin(), pd.end(), arr1[i][0]) == pd.end(); i++)
+    {
+        vector<int>::iterator it = find(mist.begin(), mist.end(), arr1[i][1]);
+        if(it != mist.end()) 
+        {
+            pd.push_back(arr1[i][0]);
+            vector<int> inter2;
+            int p2 = arr1[i][0];
+            for (int j = 0; j < d && arr1[j][0] == p2; j++)
+            {
+               inter2.push_back(arr1[j][1]);
+            }
+            set_intersection(mist.begin(), mist.end(), inter2.begin(), inter2.end(), inserter(mist, mist.begin()));
+        }
+    }
+    fout << pd.size() << '\n';
+}
+        
+    
+    
